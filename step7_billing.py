@@ -349,14 +349,14 @@ def create_invoice_pdf(filename, bill_id, header, items, copy_label="ORIGINAL FO
     c.drawRightString(right_margin, ty, f"{subtotal:,.2f}")
     ty -= 10
 
-    gst_rate_each = 9.0
+    
     cgst = sgst = (tax / 2.0) if tax else 0.0
 
-    c.drawString(right_col_x, ty, f"CGST @{gst_rate_each:.0f}%")
+    c.drawString(right_col_x, ty, f"CGST")
     c.drawRightString(right_margin, ty, f"{cgst:,.2f}")
     ty -= 10
 
-    c.drawString(right_col_x, ty, f"SGST @{gst_rate_each:.0f}%")
+    c.drawString(right_col_x, ty, f"SGST")
     c.drawRightString(right_margin, ty, f"{sgst:,.2f}")
     ty -= 10
 
@@ -1009,3 +1009,4 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = BillingAppStep7(root)
     root.mainloop()
+
